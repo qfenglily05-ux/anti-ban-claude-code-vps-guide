@@ -10,8 +10,7 @@
 
 [![Platform](https://img.shields.io/badge/Client-macOS%20%7C%20VS%20Code%20%7C%20Cursor-007ACC?style=flat-square)](https://code.visualstudio.com/)
 [![Server](https://img.shields.io/badge/Server-Ubuntu%2024.04%20LTS-E95420?style=flat-square)](https://ubuntu.com/)
-[![Claude Code](https://img.shields.io/badge/AI-Claude%20Code%20Anti--Ban%202026-D97757?style=flat-square)](https://oksub.net/claude)
-[![Guide](https://img.shields.io/badge/OKSub-Claude%20Pro%20%2F%20Max-10B981?style=flat-square)](https://oksub.net/claude)
+[![Claude Code](https://img.shields.io/badge/AI-Claude%20Code%20Anti--Ban%202026-D97757?style=flat-square)](https://code.claude.com/docs)
 
 > **固定美国原生 / 双 ISP 独立 IP 防风控 · 按需桌面授权 · VS Code Remote-SSH 零延迟开发 · Mac ↔ 服务器全场景文件同步** ✨
 
@@ -32,7 +31,6 @@
 - [六、切换主力模式：Mac 配置免密 SSH + VS Code Remote-SSH](#-六切换主力模式mac-配置免密-ssh--vs-code-remote-ssh)
 - [七、Mac 与服务器文件互传与实时同步方案](#-七mac-与服务器文件互传与实时同步方案)
 - [八、长期防封保号铁律与运维速查](#-八长期防封保号铁律与运维速查)
-- [九、Claude Pro / Max 成品号获取指南](#-九claude-pro--max-成品号获取指南)
 
 ---
 
@@ -42,7 +40,7 @@
 
 ```text
 服务器 ip xxxxx, 服务器密码 xxxxx
-这个是我新买的服务器，帮忙根据 https://github.com/sunreview/anti-ban-claude-code-vps-guide 部署下claude到这台服务器吧，本地的部分你也帮忙配置下，谢谢。到了服务器上登陆claude的部分，让我自己完成。
+这个是我新买的服务器，帮忙根据 https://github.com/qfenglily05-ux/anti-ban-claude-code-vps-guide 部署下claude到这台服务器吧，本地的部分你也帮忙配置下，谢谢。到了服务器上登陆claude的部分，让我自己完成。
 ```
 
 > [!TIP]
@@ -131,9 +129,7 @@ sequenceDiagram
 
 > [!NOTE]
 > **网络防封与账号源头缺一不可**：即便服务器 IP 非常纯净，如果账号本身是“多人拼车共享号”或用高风控虚拟卡乱绑的，依然容易触发 Anthropic 封控。
-> - 建议务必使用**独享账号**（一机一号一 IP），切勿多人拼车共用；
-> - 如果国内没有海外信用卡、且因 Anthropic 风控加重不便自行代充/绑卡，可直接获取稳定的独享免 KYC 账号并搭配本指南的固定美国 VPS 登录使用：👉 **[OKSub 免 KYC Claude Pro / Max 5x 独享成品号](https://oksub.net/claude)**；
-> - 如需系统了解 Claude 账号防封底层原理与日常风控避坑，推荐配合阅读 👉 **[Claude 防封号经验与指南（anti-claude）](https://github.com/sunreview/anti-claude)**。
+> - 建议务必使用**独享账号**（一机一号一 IP），切勿多人拼车共用。
 
 ### 2. 服务器硬件与系统选型法则
 
@@ -458,7 +454,7 @@ mutagen sync terminate claude-work # 停止并删除同步任务
 
 ### ✅ Claude 账号防封 4 条铁律
 1. **一机一号一 IP**：这台美国 VPS **只登录你自己的 1 个 Claude 账号**，不要多人共用、不要来回切换多个号。
-2. **禁止在 VPS 上注册新号或乱绑高危卡**：注册和支付是 Anthropic 风控最严的环节，不要在 VPS 上批量注册或用来源不明的虚拟黑卡；没有海外信用卡的用户可直接通过靠谱渠道获取独享免 KYC 成品号并在固定 VPS 上养号使用：🔗 **[OKSub 免 KYC Claude Pro / Max 5x 成品号（oksub.net/claude）](https://oksub.net/claude)**。
+2. **禁止在 VPS 上注册新号或乱绑高危卡**：注册和支付是 Anthropic 风控最严的环节，不要在 VPS 上批量注册或用来源不明的虚拟黑卡。
 3. **保护好纯净 IP 资产**：千万不要把低风险好 IP 拿去做公开代理节点、批量爬虫或外借他人，避免邻居/业务连坐污染 IP。
 4. **安全组最小化**：服务器防火墙只放行 `22` 端口，**绝对不要对公网开放 `3389`**。
 
@@ -473,13 +469,3 @@ mutagen sync terminate claude-work # 停止并删除同步任务
 | **找回断线前正在运行的 Claude 会话** | `tmux new -A -s claude` |
 
 > 💡 **进阶提示**：`root` 用户下日常使用 `claude` 完全正常；仅在使用高危免确认参数 `--dangerously-skip-permissions` 时 Claude Code 会禁止 `root` 运行。若未来有全自动无人值守需求，随时用 `adduser dev && usermod -aG sudo dev` 新建一个普通用户运行即可。
-
----
-
-## 📚 九、Claude Pro / Max 成品号获取指南
-
-| 专题方向 | 开源仓库 / 入口 | 核心亮点 |
-| :--- | :--- | :--- |
-| 💳 **免 KYC 成品号指南** | [Claude-Pro-Subscription-Guide](https://github.com/sunreview/Claude-Pro-Subscription-Guide) · [OKSub 官网](https://oksub.net/claude) | 2026 免 KYC Claude Pro / Max 5x 成品号购买与安全登录教程（支持 Claude Code） |
-
-> ⭐ 如果这份实战避坑指南帮你省去了折腾和封号的烦恼，欢迎点个 **Star ⭐** 收藏备用！

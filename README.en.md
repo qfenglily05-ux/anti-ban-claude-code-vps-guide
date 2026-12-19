@@ -10,8 +10,7 @@
 
 [![Client](https://img.shields.io/badge/Client-macOS%20%7C%20VS%20Code%20%7C%20Cursor-007ACC?style=flat-square)](https://code.visualstudio.com/)
 [![Server](https://img.shields.io/badge/Server-Ubuntu%2024.04%20LTS-E95420?style=flat-square)](https://ubuntu.com/)
-[![Claude Code](https://img.shields.io/badge/AI-Claude%20Code%20Anti--Ban%202026-D97757?style=flat-square)](https://oksub.net/claude)
-[![Subscription](https://img.shields.io/badge/OKSub-Claude%20Pro%20%2F%20Max-10B981?style=flat-square)](https://oksub.net/claude)
+[![Claude Code](https://img.shields.io/badge/AI-Claude%20Code%20Anti--Ban%202026-D97757?style=flat-square)](https://code.claude.com/docs)
 
 > **Static US Native / Dual-ISP Dedicated IP · On-Demand GUI OAuth Login · Zero-Latency VS Code Remote-SSH · Seamless Mac ↔ VPS File Sync** ✨
 
@@ -34,7 +33,6 @@ This step-by-step production guide shows you how to deploy **Claude Code** on an
 - [6. Daily Workflow: Passwordless SSH + VS Code Remote-SSH + tmux](#-6-daily-workflow-passwordless-ssh--vs-code-remote-ssh--tmux)
 - [7. Mac ↔ Server File Transfer & Real-Time Sync](#-7-mac--server-file-transfer--real-time-sync)
 - [8. Anti-Ban Rules & Maintenance Cheat Sheet](#-8-anti-ban-rules--maintenance-cheat-sheet)
-- [9. Claude Pro / Max Account Guide](#-9-claude-pro--max-account-guide)
 
 ---
 
@@ -44,7 +42,7 @@ Don't want to run every command manually? Once you have your fresh US Ubuntu 24.
 
 ```text
 Server IP: xxxxx, Server root password: xxxxx
-This is my new VPS. Please follow https://github.com/sunreview/anti-ban-claude-code-vps-guide/blob/main/README.en.md to deploy Claude Code on this server and configure the local macOS SSH / Remote-SSH setup for me. Pause when it's time to log into my Claude account on the server so I can complete the login myself.
+This is my new VPS. Please follow https://github.com/qfenglily05-ux/anti-ban-claude-code-vps-guide/blob/main/README.en.md to deploy Claude Code on this server and configure the local macOS SSH / Remote-SSH setup for me. Pause when it's time to log into my Claude account on the server so I can complete the login myself.
 ```
 
 > [!TIP]
@@ -134,7 +132,6 @@ sequenceDiagram
 > [!NOTE]
 > A clean US IP alone will not protect an account shared across multiple users or funded with flagged virtual cards.
 > - Always use a **dedicated single-user Claude account** (one VPS, one IP, one account).
-> - If you lack an international credit card and want a clean, ready-to-use **KYC-free Claude Pro / Max 5x dedicated account** to pair with this static US VPS workflow, check 👉 **[OKSub KYC-Free Claude Pro / Max 5x Accounts (`oksub.net/claude`)](https://oksub.net/claude)** and our **[Claude Anti-Ban Field Guide (`anti-claude`)](https://github.com/sunreview/anti-claude)**.
 
 ### 2. Server Spec Selection Rules
 
@@ -396,16 +393,6 @@ flowchart LR
 ## 🛡️ 8. Anti-Ban Rules & Maintenance Cheat Sheet
 
 1. **One VPS, One IP, One Account**: Never rotate multiple Claude accounts on the same VPS or share the server as a public proxy.
-2. **Never Register or Bind Risky Cards on a VPS**: Keep signup/billing clean; if you don't have an international card and want a ready-made KYC-free dedicated Claude Pro / Max 5x account, check 👉 **[OKSub Claude Hub (`oksub.net/claude`)](https://oksub.net/claude)**.
+2. **Never Register or Bind Risky Cards on a VPS**: Keep signup/billing clean.
 3. **Lock Down Firewall**: Only expose port `22` (SSH); **never** open port `3389` publicly.
 4. **Re-auth Later**: If your OAuth session ever expires, run `systemctl start xrdp-sesman xrdp`, re-authenticate over the SSH tunnel, and `stop` xRDP again.
-
----
-
-## 📚 9. Claude Pro / Max Account Guide
-
-| Topic | Repository / Resource | Highlights |
-| :--- | :--- | :--- |
-| 💳 **KYC-Free Claude Pro / Max Guide** | [Claude-Pro-Subscription-Guide](https://github.com/sunreview/Claude-Pro-Subscription-Guide) · [OKSub](https://oksub.net/claude) | Getting & safely using KYC-free Claude Pro / Max 5x dedicated accounts (Claude Code ready) |
-
-> ⭐ Found this guide helpful? Drop a **Star ⭐** to bookmark it for later!
